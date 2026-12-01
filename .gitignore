@@ -13,3 +13,10 @@ dist-poki/
 dist-crazygames/
 *.zip
 .env
+node_modules/
+dist/
+dist-nominalia/
+dist-poki/
+dist-crazygames/
+*.zip
+.env
