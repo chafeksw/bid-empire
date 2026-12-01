@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /seo-config.php
+
+Sitemap: https://bidempire.es/sitemap.xml

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#10121c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bid Empire" />
+  <link rel="manifest" href="manifest.json" />
+  <title>BID EMPIRE: 16-Bit Underage Hustle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="ambient-bg"></div>
+
+  <div id="app">
+    <!-- BARRA SUPERIOR ARCADE XL -->
+    <header id="topbar">
+      <div class="top-group top-row-main">
+        <div class="brand-badge">
+          <span class="level-pill" id="ui-level">NV 1</span>
+          <span class="prestige-pill" id="ui-prestige-badge" style="display:none;">I</span>
+          <div class="rank-info">
+            <span class="rank-title" id="ui-rank">Buscavidas Novato</span>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="ui-xp-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="money-box" id="ui-money-box">
+          <span class="money-val" id="ui-money">1.000 €</span>
+          <span class="money-rate" id="ui-rate">+0 €/s</span>
+        </div>
+
+        <div class="streak-pill" id="ui-streak" title="Racha de victorias consecutivas">
+          🔥 x1.0
+        </div>
+      </div>
+
+      <div class="top-group top-row-utils">
+        <div class="meter-box" id="ui-meter-box">
+          <div class="meter-label">
+            <span id="ui-meter-name">Sospecha</span>
+            <span id="ui-meter-val">0%</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="ui-meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn" title="Álbum de Hallazgos (48 Objetos)" onclick="openAlbumModal()">
+            📖 <span class="btn-txt-hide" id="ui-album-top">0/48</span>
+          </button>
+          <button class="icon-btn" id="btn-prestige-top" title="Prestigio y Tienda de Legado" onclick="openPrestigeModal()">
+            ⭐ <span class="btn-txt-hide" id="ui-pp-top">0 PP</span>
+          </button>
+          <button class="icon-btn muted-off" id="btn-music" title="Música On/Off" onclick="MusicManager.toggle()">🎵</button>
+          <button class="icon-btn" id="btn-mute" title="Efectos de Sonido On/Off" onclick="toggleMute()">🔊</button>
+          <button class="icon-btn" title="Guardar y Opciones" onclick="openSettingsModal()">💾</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESPACIO DE TRABAJO -->
+    <div id="workspace">
+      <nav id="nav">
+        <button class="nav-btn active" data-tab="hq" onclick="switchTab('hq')">
+          <span class="nav-px-ico">🏠</span>
+          <span>HQ</span>
+        </button>
+
+        <button class="nav-btn" data-tab="auctions" onclick="switchTab('auctions')">
+          <span class="nav-px-ico">🔨</span>
+          <span>Subastas</span>
+        </button>
+
+        <button class="nav-btn" data-tab="shop" onclick="switchTab('shop')">
+          <span class="nav-badge" id="badge-shop">0</span>
+          <span class="nav-px-ico">🏪</span>
+          <span>Tienda</span>
+        </button>
+
+        <button class="nav-btn" data-tab="skills" onclick="switchTab('skills')">
+          <span class="nav-badge badge-gold" id="badge-skills">0</span>
+          <span class="nav-px-ico">⚡</span>
+          <span>Árbol</span>
+        </button>
+      </nav>
+
+      <main id="main-content">
+        <!-- PESTAÑA 1: HQ -->
+        <section class="tab-pane active" id="tab-hq">
+          <div class="bailout-banner" id="bailout-hq">
+            <div>
+              <strong>⚠️ ¡SIN LIQUIDEZ PARA SUBASTAR!</strong>
+              <div class="muted">Haz portes rápidos con tu hermano Marcos para recuperar efectivo.</div>
+            </div>
+            <button class="btn btn-gold" onclick="doPortesConMarcos(event)">
+              📦 Hacer Portes (<span class="portes-val">+60 €</span>)
+            </button>
+          </div>
+
+          <div class="hero-banner">
+            <div>
+              <div class="era-row">
+                <span class="brand-kicker">BID EMPIRE • 16-BIT EDITION</span>
+                <span class="tag tag-relic" id="hq-era-badge">Era 0</span>
+              </div>
+              <h2 class="hero-title" id="hq-phase-title">Fase 1: El Buscavidas Clandestino</h2>
+              <p class="muted hero-desc" id="hq-phase-desc">
+                Empiezas con 1.000€. Explora trasteros 2.5D, busca Cajas Misteriosas y Jackpots, y ahorra para abrir tu Casa de Empeños.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-gold btn-lg" id="btn-hq-go-auctions" onclick="switchTab('auctions')">🔨 Ir a Subastas</button>
+              <button class="btn btn-cyan" onclick="openAlbumModal()">📖 Álbum (<span id="hq-album-count">0/48</span>)</button>
+            </div>
+          </div>
+
+          <div class="grid-2 section-gap">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📋 Contratos Rápidos</div>
+                <span class="tag tag-rare" id="hq-missions-count">0 activas</span>
+              </div>
+              <div id="hq-missions-list" class="stack-sm"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🎯 Próximo Gran Hito</div>
+              </div>
+              <div id="hq-milestone-box" class="stack-md"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📊 Estadísticas del Imperio</div>
+                <span class="tag tag-rare" id="hq-global-mult">Mult: x1.00</span>
+              </div>
+              <div class="stat-row"><span class="muted">💰 Ganado en esta Era</span><strong id="st-earned">0 €</strong></div>
+              <div class="stat-row"><span class="muted">🔨 Subastas Ganadas / Jugadas</span><strong id="st-auctions">0 / 0</strong></div>
+              <div class="stat-row"><span class="muted">🔥 Racha Actual / Mejor</span><strong id="st-streak" class="txt-orange">0 / 0</strong></div>
+              <div class="stat-row"><span class="muted">📖 Bono Álbum (48 objetos)</span><strong id="st-album-bonus" class="txt-emerald">+0%</strong></div>
+              <div class="stat-row"><span class="muted">🔒 Cajas Fuertes Abiertas</span><strong id="st-safes">0</strong></div>
+              <div class="stat-row"><span class="muted">⭐ Puntos de Prestigio (PP)</span><strong id="st-pp" class="txt-purple">0 PP</strong></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🏆 Vitrina de Reliquias (HQ)</div>
+                <span class="muted">Bonos globales permanentes</span>
+              </div>
+              <div class="grid-2" id="hq-relics-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA 2: SUBASTAS -->
+        <section class="tab-pane" id="tab-auctions">
+          <div id="auction-selector">
+            <div class="bailout-banner" id="bailout-auc">
+              <div>
+                <strong>⚠️ ¡SIN EFECTIVO PARA PUJAR!</strong>
+                <div class="muted">Ayuda a Marcos con un porte rápido para volver a las pujas.</div>
+              </div>
+              <button class="btn btn-gold" onclick="doPortesConMarcos(event)">
+                📦 Hacer Portes (<span class="portes-val">+60 €</span>)
+              </button>
+            </div>
+
+            <div class="guide-strip">
+              <strong class="txt-gold">💡 Categorías:</strong>
+              <span class="guide-chip">🛠️ Herramientas</span>
+              <span class="guide-chip">🕹️ Juguetes</span>
+              <span class="guide-chip txt-cyan">📱 Electrónica</span>
+              <span class="guide-chip txt-amber">🏺 Antigüedades</span>
+              <span class="guide-chip txt-purple">🖼️ Arte</span>
+              <span class="guide-chip txt-gold">💎 Lujo</span>
+              <span class="guide-chip txt-emerald">📦 ? Misterio</span>
+            </div>
+
+            <div class="selector-head">
+              <div>
+                <h2 class="selector-title" id="auc-era-header">Sala de Subastas</h2>
+                <div class="muted">Ilumina los destellos ocultos 🔦 • Cajas ? son sorpresa • ¡Busca Jackpots dorados!</div>
+              </div>
+              <div class="tag tag-rare" id="auc-level-tag">Nivel: 1 / 10</div>
+            </div>
+
+            <div class="grid-3" id="locations-grid"></div>
+          </div>
+
+          <!-- SALA EN VIVO -->
+          <div id="auction-arena">
+            <div class="arena-top">
+              <div class="arena-title-group">
+                <button class="btn btn-sm" id="btn-leave-arena" onclick="abandonAuction()">← Salir</button>
+                <div>
+                  <div class="arena-loc-name" id="arena-loc-name">Trastero #104</div>
+                  <div class="muted" id="arena-loc-sub">Lote estándar</div>
+                </div>
+              </div>
+              <div class="event-banner" id="arena-event-banner"></div>
+              <span class="phase-pill phase-inspect" id="arena-phase-pill">INSPECCIÓN: 7.0s</span>
+            </div>
+
+            <!-- PANEL IZQUIERDO (PC) / CONTROLES DE PUJA (MÓVIL) -->
+            <div class="arena-left">
+              <div class="auction-summary-strip" id="arena-summary-strip">
+                <div class="sum-cell">
+                  <span class="sum-lbl">💰 Saldo</span>
+                  <strong class="sum-val txt-gold" id="sum-balance">1.000 €</strong>
+                </div>
+                <div class="sum-cell">
+                  <span class="sum-lbl">🔨 Puja</span>
+                  <strong class="sum-val" id="sum-bid">60 €</strong>
+                </div>
+                <div class="sum-cell">
+                  <span class="sum-lbl">💲 Visto</span>
+                  <strong class="sum-val txt-emerald" id="sum-seen-val">Sin Tasador</strong>
+                </div>
+              </div>
+
+              <div class="card card-compact" id="arena-rivals-card">
+                <div class="card-header">
+                  <span class="panel-mini-title">👥 Rivales en Sala</span>
+                  <span class="muted" id="arena-bodylang-tag">Pers: ???</span>
+                </div>
+                <div class="rivals-list" id="rivals-list"></div>
+              </div>
+
+              <div class="bid-controls" id="arena-controls-panel">
+                <div class="auctioneer-box">
+                  <div class="auctioneer-avatar" id="auctioneer-avatar">👨‍⚖️</div>
+                  <div class="auctioneer-text-wrap">
+                    <div class="auctioneer-kicker">Subastador</div>
+                    <div class="auctioneer-speech" id="auctioneer-speech">¡Inspeccionen el lote!</div>
+                  </div>
+                </div>
+
+                <div id="arena-bidding-ui" class="stack-sm">
+                  <div class="bid-readout-row">
+                    <div>
+                      <div class="bid-thermo-row">
+                        <span class="muted">Puja Actual</span>
+                        <span class="tag tag-common" id="arena-bid-thermo">🟢 Ganga</span>
+                      </div>
+                      <div class="big-bid-num" id="arena-current-bid">60 €</div>
+                    </div>
+                    <div class="bid-leader-col">
+                      <div class="muted" id="arena-gavel-label">Inspeccionando...</div>
+                      <div class="leader-name" id="arena-leader-tag">Nadie lidera</div>
+                    </div>
+                  </div>
+
+                  <div class="gavel-track">
+                    <div class="gavel-fill" id="arena-gavel-bar"></div>
+                  </div>
+
+                  <button class="btn btn-cyan bid-thumb-btn" id="btn-skip-inspect" onclick="skipInspection()">
+                    ⚡ Saltar Inspección y Pujar [S]
+                  </button>
+
+                  <div class="bid-btn-row">
+                    <button class="btn btn-gold btn-lg flex-2 bid-thumb-btn" id="btn-place-bid" onclick="playerBidMin()">
+                      🔨 PUJAR (<span id="btn-bid-amount">60 €</span>)
+                    </button>
+                    <button class="btn btn-coral flex-1 bid-thumb-btn" id="btn-pass-bid" onclick="playerFold()">
+                      Retirarse
+                    </button>
+                  </div>
+
+                  <div class="custom-bid-box">
+                    <div class="custom-bid-head">
+                      <span class="muted">Puja Libre (15K, 2.5M)</span>
+                      <span id="custom-bid-preview" class="txt-gold">0 €</span>
+                    </div>
+                    <input type="range" class="range-input" id="custom-bid-range" min="0" max="100" value="0" oninput="syncCustomBidFromRange()" />
+                    <div class="quick-mult-row">
+                      <button class="btn btn-sm" onclick="setQuickCustomBid('step2')">+2x</button>
+                      <button class="btn btn-sm" onclick="setQuickCustomBid('step5')">+5x</button>
+                      <button class="btn btn-sm" onclick="setQuickCustomBid('pct10')">10%</button>
+                      <button class="btn btn-sm" onclick="setQuickCustomBid('pct25')">25%</button>
+                      <button class="btn btn-sm btn-coral" onclick="setQuickCustomBid('allin')">ALL-IN</button>
+                    </div>
+                    <div class="custom-bid-row">
+                      <input type="text" inputmode="decimal" class="num-input" id="custom-bid-input" placeholder="Ej: 250, 15K" oninput="syncCustomBidFromInput()" />
+                      <button class="btn btn-emerald" id="btn-custom-bid" onclick="playerBidCustom()">Pujar</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="arena-result-ui" class="result-stack"></div>
+              </div>
+            </div>
+
+            <!-- PANEL DERECHO (PC) / CANVAS PRIMERO (MÓVIL) -->
+            <div class="arena-right">
+              <div class="inspect-giant-banner" id="inspect-giant-banner">
+                🔦 MUEVE LA LINTERNA PARA DESCUBRIR OBJETOS (<span id="hud-detected-count">0 / 0</span>)
+              </div>
+
+              <div class="canvas-wrap" id="canvas-wrap">
+                <canvas id="warehouse-canvas"></canvas>
+                <div class="canvas-hand-hint" id="canvas-hand-hint">👆</div>
+              </div>
+
+              <div class="notes-strip" id="arena-notes-strip"></div>
+              <div class="skills-bar" id="active-skills-bar"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA 3: TIENDA ULTRA-INTERACTIVA -->
+        <section class="tab-pane" id="tab-shop">
+          <div id="shop-locked-view" class="card shop-locked-card">
+            <div class="shop-locked-ico">🏪</div>
+            <h2>Casa de Empeños Cerrada</h2>
+            <p class="muted" id="shop-locked-desc">
+              Compra tu local legal por <strong>15.000 €</strong> para negociar con clientes impredecibles, limpiar daños en el Taller, tasar marcas con Lupa y contratar empleados.
+            </p>
+            <button class="btn btn-gold btn-lg" id="btn-buy-shop" onclick="buyShop()">
+              🏪 Comprar Local (<span id="shop-buy-cost-lbl">15.000 €</span>)
+            </button>
+          </div>
+
+          <div id="shop-unlocked-view" class="shop-unlocked-wrap">
+            <div class="vip-contract-card" id="vip-contract-card"></div>
+
+            <div class="shop-top-head">
+              <div class="shop-room-tabs" id="shop-room-tabs">
+                <button class="btn active-room" data-room="counter" onclick="switchShopRoom('counter')">🤝 1. Mostrador</button>
+                <button class="btn" data-room="repair" onclick="switchShopRoom('repair')">🔧 2. Taller</button>
+                <button class="btn" data-room="appraise" onclick="switchShopRoom('appraise')">🔍 3. Tasación</button>
+                <button class="btn" data-room="rental" onclick="switchShopRoom('rental')">💎 4. Alquiler VIP</button>
+              </div>
+              <div class="shop-tags-row">
+                <span class="tag tag-rare" id="shop-cap-tag">Stock: 0 / 8</span>
+                <span class="tag tag-epic" id="shop-rent-tag">VIP: 0 / 0</span>
+                <span class="tag tag-relic" id="shop-passive-tag">Pasivo: +0 €/s</span>
+              </div>
+            </div>
+
+            <div id="shop-room-stage" class="shop-stage-grid">
+              <div class="card" id="shop-room-interactive"></div>
+              <div class="card" id="shop-room-employee"></div>
+            </div>
+
+            <div>
+              <h3 class="shop-sub-title">📦 Piezas Estrella en Almacén (Toca una pieza para trabajar en ella)</h3>
+              <div class="grid-3" id="shop-items-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA 4: ÁRBOL DE HABILIDADES -->
+        <section class="tab-pane no-pad" id="tab-skills">
+          <div id="tree-viewport">
+            <div id="tree-world">
+              <svg id="tree-lines" width="2400" height="1800"></svg>
+              <div id="tree-nodes"></div>
+            </div>
+          </div>
+
+          <div class="tree-controls">
+            <button class="icon-btn" onclick="zoomTree(1.2)" title="Acercar">+</button>
+            <button class="icon-btn" onclick="zoomTree(0.83)" title="Alejar">−</button>
+            <button class="icon-btn" onclick="centerTree()" title="Centrar Árbol">⌖ Centrar</button>
+            <button class="icon-btn txt-gold" onclick="focusNextAffordableSkill()" title="Ir a mejora disponible">🎯</button>
+          </div>
+
+          <div id="node-inspector">
+            <div class="insp-head">
+              <div>
+                <div class="insp-title" id="insp-title">Selecciona un nodo</div>
+                <div class="muted" id="insp-branch">Rama</div>
+              </div>
+              <span class="tag tag-common" id="insp-lvl">Nv 0</span>
+            </div>
+            <div class="insp-desc" id="insp-desc">Arrastra o haz pinch para explorar las 4 ramas conectadas.</div>
+            <div class="insp-warn" id="insp-liquidity-warn">
+              ⚠️ Sin liquidez para subastar si compras esto ahora
+            </div>
+            <div class="insp-foot">
+              <span class="insp-eff" id="insp-effect"></span>
+              <button class="btn btn-gold" id="insp-buy-btn" onclick="buySelectedSkill()">Mejorar</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- INDICADOR GUÍA ANIMADO ("¿QUÉ HAGO AHORA?") -->
+  <div id="guide-pointer">👇</div>
+
+  <!-- FOCUS SPOTLIGHT Y FLECHA GIGANTE -->
+  <div id="spotlight-ring"></div>
+  <div id="spotlight-arrow">👇</div>
+
+  <!-- PANEL RPG EN PANTALLA GRANDE PARA MARCOS -->
+  <div id="marcos-tutorial">
+    <div class="marcos-rpg-inner">
+      <div class="marcos-portrait-wrap">
+        <canvas id="marcos-portrait" width="100" height="100"></canvas>
+      </div>
+      <div class="marcos-rpg-content">
+        <div class="marcos-head">
+          <div>
+            <span class="marcos-name">🧢 MARCOS • TU HERMANO MAYOR</span>
+            <span class="tag tag-relic" id="marcos-step-tag">AVISO</span>
+          </div>
+          <button class="btn btn-sm" onclick="dismissMarcos()" title="Saltar tutorial">Saltar ✕</button>
+        </div>
+        <div id="marcos-text" class="marcos-text"></div>
+        <div class="marcos-foot">
+          <span class="tag tag-epic" id="marcos-pause-tag">⏸️ JUEGO EN PAUSA</span>
+          <button class="btn btn-gold btn-lg" id="btn-marcos-next" onclick="advanceMarcos()">¡ENTENDIDO! 👉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA ADMIN (F9 / Opciones) -->
+  <div id="admin-bar">
+    <strong class="admin-label">🛠️ ADMIN:</strong>
+    <button class="btn btn-gold btn-sm" onclick="adminAddCash(10000)">+10K €</button>
+    <button class="btn btn-emerald btn-sm" onclick="adminMulCash(100)">x100 €</button>
+    <button class="btn btn-cyan btn-sm" onclick="adminMaxSkills()">Maxear Árbol</button>
+    <button class="btn btn-purple btn-sm" onclick="adminUnlockShopAndPort()">Tienda + 10 Niveles</button>
+    <button class="btn btn-purple btn-sm" onclick="adminAddLegacyPP(50)">+50 PP Legado</button>
+    <button class="btn btn-sm" onclick="toggleAdminMode(false)">Cerrar</button>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div id="float-layer"></div>
+  <div id="modal-backdrop"><div id="modal-box"></div></div>
+
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

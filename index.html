@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>BID EMPIRE: Underage Hustle — Simulador de Subastas de Trasteros</title>
+    <meta name="description" content="Juega gratis a BID EMPIRE: Underage Hustle, el simulador táctico de subastas de trasteros. Usa tu linterna y filtro UV junto a tu hermano Marcos, detecta réplicas trampa, supera a 16 rivales, mejora 60 habilidades y derrota a los 10 Bosses." />
+    <meta name="keywords" content="BID EMPIRE, Underage Hustle, simulador de subastas de trasteros, storage auctions game, juego de subastas online, estrategia navegador" />
+    <meta name="author" content="Bid Empire Studio (bidempire.es)" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bidempire.es/" />
+    <meta name="theme-color" content="#12121e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BID EMPIRE" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="BID EMPIRE: Underage Hustle — Simulador de Subastas de Trasteros" />
+    <meta property="og:description" content="Inspecciona trasteros con linterna y filtro UV, evita falsificaciones, puja frente a 16 compradores rivales y conquista los 10 Capítulos junto a Marcos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bidempire.es/" />
+    <meta property="og:site_name" content="BID EMPIRE: Underage Hustle" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content="./pwa-512x512.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BID EMPIRE: Underage Hustle — Simulador de Subastas de Trasteros" />
+    <meta name="twitter:description" content="Simulador táctico de subastas de trasteros con 10 Capítulos, linterna UV, 16 bots rivales, 75 misiones y Árbol de Habilidades." />
+    <meta name="twitter:image" content="./pwa-512x512.png" />
+
+    <!-- Structured Data (Schema.org VideoGame) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "BID EMPIRE: Underage Hustle",
+        "alternateName": "BID EMPIRE — Simulador de Subastas de Trasteros",
+        "url": "https://bidempire.es/",
+        "description": "Simulador táctico de subastas de trasteros con campaña de 10 capítulos junto a Marcos, inspección con linterna y filtro UV, 16 rivales, 10 Bosses, 75 misiones y árbol de habilidades.",
+        "genre": ["Simulation", "Strategy", "Casual"],
+        "gamePlatform": ["Web Browser", "Desktop", "Mobile Landscape"],
+        "applicationCategory": "Game",
+        "inLanguage": ["es", "en"],
+        "author": {
+          "@type": "Organization",
+          "name": "Bid Empire",
+          "email": "shuageydmonkey@gmail.com",
+          "url": "https://bidempire.es/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    </script>
+
+    <!-- PWA & Icons -->
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+    <!-- Tipografía moderna limpia (Plus Jakarta Sans + DM Sans + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-theme="empire">
+    <!-- GUARDIA DE ORIENTACIÓN HORIZONTAL EN MÓVIL / PANTALLAS VERTICALES -->
+    <div id="orientation-guard" role="dialog" aria-modal="true" aria-label="Gira tu dispositivo">
+      <div class="orientation-card">
+        <div class="orientation-anim" aria-hidden="true">📱</div>
+        <h2 class="orientation-title" id="ui-orient-title">Gira tu dispositivo en horizontal</h2>
+        <p class="muted orientation-sub" id="ui-orient-sub">
+          Este juego requiere modo horizontal y pantalla completa para ocultar la barra del navegador y verse mucho más grande.
+        </p>
+        <button class="btn btn-gold btn-lg" onclick="requestFullscreenAndLandscape()" id="ui-orient-btn">
+          ⛶ Pantalla Completa y Horizontal
+        </button>
+      </div>
+    </div>
+
+    <!-- PRÓLOGO NARRATIVO DE ENTRADA -->
+    <div id="prologue-overlay" role="dialog" aria-modal="true" aria-label="Prólogo">
+      <div class="prologue-card">
+        <canvas id="prologue-canvas" width="760" height="220"></canvas>
+        <div class="prologue-body">
+          <div class="prologue-kicker" id="prol-kicker">CRÓNICA DE LOS HERMANOS · CAPÍTULO 1</div>
+          <h1 class="prologue-title" id="prol-title">El Último Billete</h1>
+          <p class="prologue-copy" id="prol-copy">
+            Tu hermano mayor <strong>Marcos</strong> vacía sus últimos ahorros sobre la mesa: <strong>500 $</strong> y una linterna de mano.
+            Diez zonas de subastas separan vuestro taller de la <strong>Subasta Imperial</strong>, custodiadas por diez Jefes y lotes trampa.
+          </p>
+          <div class="prologue-pillars">
+            <div class="prologue-pillar"><strong id="prol-p1-t">1. Historia y Bosses</strong><span id="prol-p1-d">Supera 4 misiones y vence al Jefe de cada zona para desbloquear la siguiente.</span></div>
+            <div class="prologue-pillar"><strong id="prol-p2-t">2. Ojo Clínico</strong><span id="prol-p2-d">Ilumina piezas con tu linterna, evita réplicas trampa y fuerza cajas fuertes.</span></div>
+            <div class="prologue-pillar"><strong id="prol-p3-t">3. Árbol y VIP</strong><span id="prol-p3-d">Invierte en tu Árbol de Habilidades, colecciona 4 Reliquias y cumple Encargos VIP.</span></div>
+          </div>
+          <div class="prologue-actions">
+            <button class="btn btn-gold btn-lg" id="btn-start-expedition" onclick="closePrologue()">🔨 Empezar en el HQ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHELL PRINCIPAL -->
+    <div id="viewport-shell">
+      <div id="app">
+        <!-- BARRA SUPERIOR ÚNICA: MARCA A LA IZQUIERDA · ESTADO Y UTILIDADES A LA DERECHA -->
+        <header id="topbar">
+          <button class="brand-lockup" onclick="switchTab('hq')" title="Ir al HQ">
+            <span class="brand-badge" aria-hidden="true">🔨</span>
+            <span class="brand-text">
+              <span class="brand-bid">BID</span>
+              <span class="brand-empire">EMPIRE</span>
+            </span>
+          </button>
+
+          <div class="topbar-right">
+            <button class="player-pill" id="ui-player-pill" onclick="openStoryBoardModal()" title="Ver Historia y Rango">
+              <canvas id="top-player-avatar" class="avatar-circle-cv" width="32" height="32"></canvas>
+              <div class="player-pill-meta">
+                <div class="player-pill-line">
+                  <span id="ui-level-txt">Nv. 1</span>
+                  <span class="player-pill-sep" aria-hidden="true">·</span>
+                  <span class="player-rank-accent" id="ui-rank-txt">Buscavidas Novato</span>
+                </div>
+                <div class="xp-mini-track">
+                  <div class="xp-mini-fill" id="ui-xp-bar" style="width:0%"></div>
+                </div>
+              </div>
+            </button>
+
+            <button class="top-util-btn prestige" id="btn-top-prestige" onclick="openPrestigeModal()" title="Prestigio y Tienda de Legado">
+              <span aria-hidden="true">⭐</span>
+              <span id="lbl-top-prestige">Prestigio</span>
+              <span class="top-util-pp mono" id="ui-top-pp">0</span>
+              <span class="top-util-badge" id="badge-top-prestige" style="display:none;">!</span>
+            </button>
+
+            <div class="cash-pill" id="ui-money-box">
+              <span class="coin-badge" aria-hidden="true">$</span>
+              <span class="cash-val mono" id="ui-money">$500</span>
+            </div>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+              <button class="lang-btn active" id="lang-btn-es" onclick="setLanguage('es')">ES</button>
+              <button class="lang-btn" id="lang-btn-en" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <button class="icon-square-btn" id="btn-fullscreen" onclick="toggleFullscreenLandscape()" title="Pantalla Completa" aria-label="Pantalla Completa">⛶</button>
+            <button class="icon-square-btn" id="btn-main-menu" onclick="openMainMenuModal()" title="Ayuda y Ajustes" aria-label="Ayuda y ajustes">?</button>
+            <button class="icon-square-btn" id="btn-mute" onclick="toggleMute()" title="Sonido" aria-label="Silenciar sonido">🔊</button>
+          </div>
+        </header>
+
+        <!-- ESPACIO DE PANTALLAS -->
+        <main id="main-content">
+          <!-- PANTALLA 1: HQ DASHBOARD (2 COLUMNAS) -->
+          <section class="tab-pane active" id="tab-hq">
+            <div class="hq-dashboard">
+              <div class="hq-left-col">
+                <div class="hq-room-card">
+                  <canvas id="hq-room-canvas" data-testid="hq-lobby-canvas" width="840" height="440"></canvas>
+                  <div class="hq-room-plaque-tl">
+                    <div class="hq-plaque-sub" id="hq-owner-sub">HQ de · Hermano</div>
+                    <div class="hq-plaque-name" id="hq-name-title">Martillo Dorado</div>
+                  </div>
+                  <div class="hq-tier-pill" id="hq-tier-pill">Garaje</div>
+                  <button class="hq-rename-pill" id="hq-rename-pill" onclick="renameHQ()" title="Cambiar nombre del HQ">Martillo Dorado</button>
+                  <div class="hq-relics-overlay" id="hq-relics-overlay"></div>
+                </div>
+
+                <div class="hq-kpi-strip" id="hq-kpi-strip">
+                  <div class="kpi-card">
+                    <div class="kpi-label" id="kpi-lbl-bought">Trasteros comprados</div>
+                    <div class="kpi-value mono" id="kpi-val-bought">0</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label" id="kpi-lbl-profit">Beneficio total</div>
+                    <div class="kpi-value mono" id="kpi-val-profit">$0</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label" id="kpi-lbl-best">Mejor trato</div>
+                    <div class="kpi-value mono txt-emerald" id="kpi-val-best">—</div>
+                  </div>
+                  <button class="kpi-card kpi-clickable" onclick="openAlbumModal()">
+                    <div class="kpi-label" id="kpi-lbl-col">Colección</div>
+                    <div class="kpi-value mono" id="kpi-val-col">0/112</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hq-right-col">
+                <div class="hq-top-actions-row">
+                  <button class="ad-top-btn ad-slot" id="hq-top-action-btn" onclick="handleHqTopAction()">
+                    📺 Anuncio: +$250
+                  </button>
+                  <button class="ad-top-btn ad-fever-btn ad-slot" id="hq-fever-btn" onclick="activateFeverAd()">
+                    ⚡ Fiebre x1.35
+                  </button>
+                </div>
+
+                <div class="side-card goal-card" id="hq-goal-card"></div>
+
+                <div class="side-card richest-card" id="hq-richest-card"></div>
+
+                <div class="hq-cta-stack">
+                  <button class="btn-auctions-hero" id="btn-hq-go-auctions" onclick="switchTab('auctions')">
+                    🔨 <span id="lbl-hq-auctions">SUBASTAS</span>
+                  </button>
+                  <div class="hq-secondary-row">
+                    <button class="btn-dark-tile has-badge" id="btn-hq-casa" onclick="switchTab('casa')">
+                      <span class="tile-alert-badge" id="badge-casa" style="display:none;">!</span>
+                      <span>🏠</span>
+                      <span id="lbl-hq-casa">CASA</span>
+                    </button>
+                    <button class="btn-dark-tile has-badge" id="btn-hq-skills" onclick="switchTab('skills')">
+                      <span class="tile-alert-badge" id="badge-skills" style="display:none;">!</span>
+                      <span>🔧</span>
+                      <span id="lbl-hq-skills">Árbol</span>
+                    </button>
+                    <button class="btn-dark-tile" id="btn-hq-collection" onclick="openAlbumModal()">
+                      <span>📖</span>
+                      <span id="lbl-hq-collection">Colección</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANTALLA 2: CARRUSEL DE UBICACIONES + ARENA DE SUBASTA -->
+          <section class="tab-pane" id="tab-auctions">
+            <div id="auction-selector" class="locations-screen">
+              <div class="subview-header">
+                <button class="btn-back-pill" id="btn-loc-back-hq" onclick="switchTab('hq')">‹ HQ</button>
+                <h1 class="subview-title" id="auc-selector-heading">¿Dónde cazamos hoy?</h1>
+                <div class="subview-actions">
+                  <button class="btn-ghost-sm" id="btn-loc-story" onclick="openStoryBoardModal()">🕵️ <span id="lbl-loc-story">Historia</span></button>
+                  <button class="btn-ghost-sm" id="btn-auc-history" onclick="openAuctionHistoryModal()">📜 <span id="lbl-loc-history">Historial</span></button>
+                </div>
+              </div>
+
+              <div class="carousel-stage">
+                <button class="carousel-arrow left" id="carousel-prev" onclick="scrollLocationsCarousel(-1)" aria-label="Anterior">‹</button>
+                <div class="locations-carousel" id="locations-grid"></div>
+                <button class="carousel-arrow right" id="carousel-next" onclick="scrollLocationsCarousel(1)" aria-label="Siguiente">›</button>
+              </div>
+            </div>
+
+            <!-- PANTALLAS 3, 4 Y 5: ARENA DE SUBASTA EN 2 COLUMNAS -->
+            <div id="auction-arena">
+              <div class="arena-top-strip">
+                <button class="btn-back-pill" id="btn-leave-arena" onclick="abandonAuction()">‹ <span id="lbl-arena-back">Ubicaciones</span></button>
+                <div id="arena-duel-bar" class="arena-duel-bar" style="display:none;"></div>
+                <div class="event-banner" id="arena-event-banner"></div>
+                <span class="phase-pill phase-inspect" id="arena-phase-pill">INSPECCIÓN</span>
+              </div>
+
+              <div class="arena-columns">
+                <!-- IZQUIERDA (~66%): TRASTERO VECTORIAL GRANDE -->
+                <div class="arena-stage-col">
+                  <div class="canvas-wrap" id="canvas-wrap">
+                    <canvas id="warehouse-canvas" data-testid="warehouse-canvas"></canvas>
+                    <div class="canvas-hand-hint" id="canvas-hand-hint">🔦</div>
+                  </div>
+                  <div class="arena-bottom-tools">
+                    <div class="notes-strip" id="arena-notes-strip"></div>
+                    <div class="skills-bar" id="active-skills-bar"></div>
+                  </div>
+                </div>
+
+                <!-- DERECHA (~34%): INSPECCIÓN / PUJA / REVELACIÓN -->
+                <div class="arena-side-col" id="arena-controls-panel">
+                  <!-- TARJETA SUPERIOR FASE INSPECCIÓN -->
+                  <div class="side-card inspect-header-card" id="arena-inspect-card">
+                    <div class="card-micro-kicker" id="lbl-inspect-kicker">INSPECCIÓN</div>
+                    <div class="inspect-countdown-big mono" id="inspect-countdown-num">9</div>
+                    <p class="inspect-help-copy" id="lbl-inspect-help">Ilumina el trastero con tu linterna. Pasa sobre un objeto para identificarlo.</p>
+                    <div class="battery-track-slim">
+                      <div class="battery-fill-slim" id="inspect-battery-bar" style="width:100%;"></div>
+                    </div>
+                  </div>
+
+                  <!-- TARJETA SUPERIOR FASE PUJA -->
+                  <div class="side-card bid-header-card" id="arena-bid-card" style="display:none;">
+                    <div class="bid-card-top">
+                      <span class="card-micro-kicker" id="lbl-current-bid-kicker">PUJA ACTUAL</span>
+                      <span class="gavel-stage-coral" id="arena-gavel-label">¡A la una...!</span>
+                    </div>
+                    <div class="bid-amount-hero mono" id="arena-current-bid">$60</div>
+                    <div class="bid-leader-sub" id="arena-leader-tag">Sin pujas aún</div>
+                    <button class="expert-ad-pill ad-slot" id="btn-expert-opinion" onclick="watchExpertOpinionAd()">
+                      📺 <span id="lbl-expert-opinion">Opinión de experto</span>
+                    </button>
+                    <div class="gavel-track-slim">
+                      <div class="gavel-fill-slim" id="arena-gavel-bar" style="width:0%;"></div>
+                    </div>
+                  </div>
+
+                  <!-- LISTA DE RIVALES (INSPECCIÓN Y PUJA) -->
+                  <div class="arena-rivals-wrap" id="arena-rivals-wrap">
+                    <div class="rivals-list" id="rivals-list"></div>
+                    <div class="rival-card player-self-card" id="arena-player-self-card"></div>
+                  </div>
+
+                  <!-- BOTONES INFERIORES INSPECCIÓN -->
+                  <div class="arena-inspect-actions" id="arena-inspect-actions">
+                    <button class="ad-top-btn ad-slot" id="btn-xray-ad" onclick="watchXrayAd()">
+                      📺 <span id="lbl-xray-ad">Anuncio: Escáner Rayos X</span>
+                    </button>
+                    <button class="btn-start-bidding" id="btn-skip-inspect" onclick="skipInspection()">
+                      <span id="lbl-start-bidding">Empezar subasta</span> ▶
+                    </button>
+                  </div>
+
+                  <!-- BOTONES INFERIORES PUJA -->
+                  <div class="arena-bidding-actions" id="arena-bidding-ui" style="display:none;">
+                    <button class="btn-bid-hero" id="btn-place-bid" onclick="playerBidMin()">
+                      <span id="lbl-bid-cta">PUJAR</span> <span class="mono" id="btn-bid-amount">$70</span>
+                    </button>
+                    <div class="bid-input-row">
+                      <input type="text" inputmode="decimal" class="bid-custom-input" id="custom-bid-input" placeholder="Cantidad..." oninput="syncCustomBidFromInput()" onkeydown="if(event.key==='Enter')playerBidCustom()" />
+                      <button class="btn-ok-dark" id="btn-custom-bid" onclick="playerBidCustom()">OK</button>
+                      <button class="btn-pass-coral" id="btn-pass-bid" onclick="playerFold()">Pasar</button>
+                    </div>
+                    <div class="quick-mult-row" id="quick-mult-row">
+                      <button class="btn-quick-chip" onclick="quickAddBid(getStepScalar(1))">+1x</button>
+                      <button class="btn-quick-chip" onclick="setQuickCustomBid('step5')">+5x</button>
+                      <button class="btn-quick-chip" onclick="setQuickCustomBid('pct25')">25%</button>
+                      <button class="btn-quick-chip allin" onclick="setQuickCustomBid('allin')">ALL-IN</button>
+                    </div>
+                  </div>
+
+                  <!-- PANEL REVELACIÓN POST-SUBASTA (DERECHA, IGUAL QUE SCREENSHOT 4) -->
+                  <div id="arena-result-ui" class="result-stack" style="display:none;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANTALLA 6: ÁRBOL DE HABILIDADES INTERACTIVO (MEJORAS EN ÁRBOL) -->
+          <section class="tab-pane no-pad" id="tab-skills">
+            <div class="skills-topbar">
+              <button class="btn-back-pill" onclick="switchTab('hq')">‹ HQ</button>
+              <h1 class="subview-title" id="skills-view-title">Árbol de Habilidades</h1>
+              <div class="skills-sp-pill mono" id="skills-sp-header">⚡ 0 PH</div>
+            </div>
+
+            <div id="tree-viewport">
+              <div id="tree-world">
+                <svg id="tree-lines" width="3800" height="2800"></svg>
+                <div id="tree-nodes"></div>
+              </div>
+            </div>
+
+            <div class="tree-controls">
+              <button class="btn-ghost-sm tree-fab-btn" id="btn-tree-zoom-in" onclick="zoomTree(1.2)" title="Acercar">＋</button>
+              <button class="btn-ghost-sm tree-fab-btn" id="btn-tree-zoom-out" onclick="zoomTree(0.83)" title="Alejar">－</button>
+              <button class="btn-gold-sm tree-fab-btn" id="btn-tree-center" onclick="centerTree()" title="Centrar">🎯</button>
+              <button class="btn-emerald-sm tree-fab-btn" id="btn-tree-next" onclick="focusNextAffordableSkill()" title="Siguiente mejora">⚡ <span id="lbl-tree-next">Mejora</span></button>
+              <button class="btn-ghost-sm tree-fab-btn" id="btn-tree-tour" onclick="startSkillTreeTour(false)" title="Tour del Árbol">🧭 <span id="lbl-tree-tour">Tour</span></button>
+            </div>
+
+            <div id="tree-tour-card" class="tree-tour-card" style="display:none;" aria-live="polite"></div>
+
+            <div id="node-inspector">
+              <div class="insp-head">
+                <div>
+                  <div class="insp-title" id="insp-title">Selecciona un nodo</div>
+                  <div class="muted" id="insp-branch">Rama</div>
+                </div>
+                <div class="inline-actions">
+                  <span class="mono txt-gold" id="insp-sp-tag">⚡ 0 PH</span>
+                  <span class="mono muted" id="insp-lvl">Nv 0</span>
+                </div>
+              </div>
+              <div class="insp-desc" id="insp-desc">Arrastra o haz zoom para explorar las 5 ramas (60 nodos) y 10 mejoras híbridas.</div>
+              <div class="insp-warn" id="insp-liquidity-warn">
+                ⚠️ Tu saldo bajará del 30% (si te quedas sin efectivo, mira un Anuncio en HQ)
+              </div>
+              <div class="insp-foot">
+                <span class="insp-eff" id="insp-effect"></span>
+                <div class="inline-actions">
+                  <button class="btn-ghost-sm" id="insp-sp-btn" style="display:none;" onclick="buySelectedSkillWithPoint()">⚡ Usar PH</button>
+                  <button class="btn-gold-sm" id="insp-buy-btn" onclick="buySelectedSkill()">Mejorar</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANTALLA 7: CASA (HABITACIÓN ACOGEDORA A PANTALLA COMPLETA CON 5 APARTADOS) -->
+          <section class="tab-pane no-pad" id="tab-casa">
+            <div class="casa-room-stage" id="casa-room-stage">
+              <canvas id="casa-room-canvas" data-testid="casa-room-canvas"></canvas>
+
+              <div class="casa-floating-bar">
+                <button class="btn-back-pill" id="btn-casa-back-hq" onclick="switchTab('hq')">‹ HQ</button>
+                <div class="casa-room-caption">
+                  <span class="casa-room-title" id="casa-view-title">🏠 Casa de los Hermanos</span>
+                  <span class="casa-room-hint" id="casa-room-hint">Haz clic en el Tablón, Nevera, Estante, Cajas o la puerta de Marcos</span>
+                </div>
+              </div>
+
+              <button type="button" class="casa-hotspot spot-board" id="casa-spot-board"
+                onclick="openStoryBoardModal()"
+                onmouseenter="setCasaHoverSpot('board')" onmouseleave="setCasaHoverSpot(null)"
+                onfocus="setCasaHoverSpot('board')" onblur="setCasaHoverSpot(null)"
+                aria-label="Tablón de la pared: Historia, pistas y próximo Boss">
+                <span class="casa-spot-label">
+                  <span class="casa-spot-name" id="casa-lbl-board">📌 Tablón</span>
+                  <span class="casa-spot-meta mono" id="casa-meta-board">Cap. 1/10</span>
+                </span>
+              </button>
+
+              <button type="button" class="casa-hotspot spot-fridge" id="casa-spot-fridge"
+                onclick="openMissionsModal()"
+                onmouseenter="setCasaHoverSpot('fridge')" onmouseleave="setCasaHoverSpot(null)"
+                onfocus="setCasaHoverSpot('fridge')" onblur="setCasaHoverSpot(null)"
+                aria-label="Lista de la nevera: Misiones">
+                <span class="casa-spot-label">
+                  <span class="casa-spot-name" id="casa-lbl-fridge">📋 Nevera</span>
+                  <span class="casa-spot-meta mono" id="casa-meta-fridge">0/75</span>
+                </span>
+              </button>
+
+              <button type="button" class="casa-hotspot spot-shelf" id="casa-spot-shelf"
+                onclick="openRelicsModal()"
+                onmouseenter="setCasaHoverSpot('shelf')" onmouseleave="setCasaHoverSpot(null)"
+                onfocus="setCasaHoverSpot('shelf')" onblur="setCasaHoverSpot(null)"
+                aria-label="Estante de reliquias">
+                <span class="casa-spot-label">
+                  <span class="casa-spot-name" id="casa-lbl-shelf">🏆 Reliquias</span>
+                  <span class="casa-spot-meta mono" id="casa-meta-shelf">0/4</span>
+                </span>
+              </button>
+
+              <button type="button" class="casa-hotspot spot-boxes" id="casa-spot-boxes"
+                onclick="openAlbumModal()"
+                onmouseenter="setCasaHoverSpot('boxes')" onmouseleave="setCasaHoverSpot(null)"
+                onfocus="setCasaHoverSpot('boxes')" onblur="setCasaHoverSpot(null)"
+                aria-label="Cajas de objetos acumulados: Álbum y valores">
+                <span class="casa-spot-label">
+                  <span class="casa-spot-name" id="casa-lbl-boxes">📦 Objetos</span>
+                  <span class="casa-spot-meta mono" id="casa-meta-boxes">0/112</span>
+                </span>
+              </button>
+
+              <button type="button" class="casa-hotspot spot-marcos" id="casa-spot-marcos"
+                onclick="restartMarcosTutorial()"
+                onmouseenter="setCasaHoverSpot('marcos')" onmouseleave="setCasaHoverSpot(null)"
+                onfocus="setCasaHoverSpot('marcos')" onblur="setCasaHoverSpot(null)"
+                aria-label="Puerta MARCOS: Tutorial de tu hermano">
+                <span class="casa-spot-label">
+                  <span class="casa-spot-name" id="casa-lbl-marcos">🚪 MARCOS</span>
+                  <span class="casa-spot-meta" id="casa-meta-marcos">Tutorial</span>
+                </span>
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div id="mission-toast-layer" aria-live="polite"></div>
+    </div>
+
+    <!-- INDICADOR GUÍA ANIMADO -->
+    <div id="guide-pointer">👇</div>
+    <div id="spotlight-ring"></div>
+    <div id="spotlight-arrow">👇</div>
+
+    <!-- PANEL NARRATIVO DE MARCOS Y DECISIONES DE HISTORIA -->
+    <aside id="marcos-rpg-overlay" aria-live="polite">
+      <div class="marcos-rpg-inner">
+        <div class="marcos-portrait-wrap">
+          <canvas id="marcos-portrait" width="96" height="96"></canvas>
+        </div>
+        <div class="marcos-rpg-content">
+          <div class="marcos-head">
+            <div>
+              <span class="marcos-name" id="marcos-speaker-name">MARCOS · HERMANO MAYOR</span>
+              <span class="muted mono" id="marcos-step-tag">PASO 1/4</span>
+              <span class="muted" id="marcos-role-motto">Crónica de los 10 Capítulos</span>
+            </div>
+            <button class="btn-ghost-sm" id="btn-marcos-dismiss" onclick="dismissMarcos()" title="Saltar diálogo">✕</button>
+          </div>
+          <div id="marcos-text" class="marcos-text"></div>
+          <div id="rpg-choices-row" class="rpg-choices-row" style="display:none;"></div>
+          <div class="marcos-foot" id="marcos-foot-row">
+            <span class="muted" id="marcos-pause-tag">⏸ Pausa táctica</span>
+            <button class="btn btn-gold" id="btn-marcos-next" onclick="advanceMarcos()">Continuar 👉</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BARRA ADMIN / DEBUG (F9 / MENÚ) -->
+    <div id="admin-bar">
+      <strong class="admin-label">🛠️ DEBUG:</strong>
+      <button class="btn btn-gold btn-sm" onclick="adminAddCash(10000)">+10K $</button>
+      <button class="btn btn-emerald btn-sm" onclick="adminMulCash(100)">x100 $</button>
+      <button class="btn btn-soul btn-sm" id="btn-admin-ph" onclick="adminAddSkillPoints(5)">+5 PH</button>
+      <button class="btn btn-soul btn-sm" onclick="adminCompleteChapter()">+1 Cap. Historia</button>
+      <button class="btn btn-soul btn-sm" onclick="adminMaxSkills()">Maxear Árbol</button>
+      <button class="btn btn-sm" onclick="adminUnlockPort()">Desbloq. Puerto</button>
+      <button class="btn btn-sm" onclick="adminAddLegacyPP(50)">+50 PP</button>
+      <button class="btn btn-sm" onclick="toggleAdminMode(false)">Cerrar</button>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div id="float-layer"></div>
+    <div id="modal-backdrop"><div id="modal-box"></div></div>
+
+    <article class="seo-sr-only" aria-label="Información editorial y guía de BID EMPIRE: Underage Hustle">
+      <h1>BID EMPIRE: Underage Hustle — Simulador de Subastas de Trasteros</h1>
+      <p>
+        BID EMPIRE: Underage Hustle es un simulador estratégico de subastas de trasteros en navegador para escritorio y móvil horizontal.
+        Acompaña a tu hermano mayor Marcos desde un pequeño garaje familiar con 500 dólares iniciales y una linterna táctica hasta conquistar
+        la Subasta Imperial a lo largo de 10 Capítulos de historia, 16 compradores rivales con personalidades únicas, 75 misiones progresivas,
+        4 reliquias legendarias y un árbol de habilidades con 60 mejoras.
+      </p>
+      <h2>Guía básica de inspección, linterna UV y pujas</h2>
+      <p>
+        Cada subasta comienza con una fase breve de inspección. Desliza tu linterna por los estantes del trastero para revelar objetos ocultos,
+        cajas misteriosas selladas y cajas fuertes bloqueadas. Desbloquea mejoras de Ojo Clínico y filtro ultravioleta (UV) en el Árbol de Habilidades
+        para detectar réplicas falsas antes de que suba el precio del lote. Gestiona tu liquidez frente a rivales agresivos o calculadores,
+        aprovecha los multiplicadores de venta en tienda y entrena el regateo desde CASA antes de desafiar al Jefe de cada capítulo en duelos
+        eliminatorios de varias rondas.
+      </p>
+      <h2>Información legal, privacidad y contacto</h2>
+      <p>
+        Sitio web oficial: bidempire.es. Contacto editorial y de privacidad: shuageydmonkey@gmail.com. El progreso de la partida se guarda
+        exclusivamente en el almacenamiento local del navegador (localStorage) y el servicio puede mostrar anuncios bonificados mediante
+        Google AdSense (H5 Games Ads) o socios autorizados conforme al RGPD europeo.
+      </p>
+    </article>
+
+    <noscript>
+      <section class="noscript-seo-card">
+        <h1>BID EMPIRE: Underage Hustle — Simulador de Subastas de Trasteros</h1>
+        <p>
+          Necesitas activar JavaScript en tu navegador para jugar a BID EMPIRE: Underage Hustle en pantalla completa.
+          Explora 10 capítulos de subastas junto a Marcos, detecta réplicas con linterna y filtro UV, completa 75 misiones en la nevera de CASA,
+          colecciona 112 objetos únicos y vence a los 10 Bosses.
+        </p>
+        <p>
+          Titular y contacto: bidempire.es · shuageydmonkey@gmail.com. Guardado local en navegador (localStorage) sin registro obligatorio.
+        </p>
+      </section>
+    </noscript>
+
+    <script defer src="./art.js"></script>
+    <script defer src="./game.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

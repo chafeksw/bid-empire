@@ -1,0 +1,20 @@
+BID EMPIRE — Carpeta de Música (/public/music)
+==============================================
+
+Se ha eliminado toda música predeterminada del juego para que al exportar el proyecto solo suenen tus propias canciones.
+
+Cómo añadir tus pistas (MP3, OGG o WAV):
+1. Copia tus archivos dentro de esta carpeta (public/music/):
+   Por fases recomendadas:
+   - hq_1.mp3, hq_2.mp3, hq_3.mp3
+   - auction_inspect_1.mp3, auction_inspect_2.mp3, auction_inspect_3.mp3
+   - auction_bid_1.mp3, auction_bid_2.mp3, auction_bid_3.mp3
+   - boss_battle_1.mp3, boss_battle_2.mp3, boss_battle_3.mp3
+   (También puedes usar cualquier nombre propio y se reproducirá en rotación.)
+
+2. Añade los nombres de archivo en `tracks.json`:
+   {
+     "available": ["hq_1.mp3", "auction_inspect_1.mp3", "auction_bid_1.mp3", "boss_battle_1.mp3"]
+   }
+
+Si `available` está vacío (`[]`), el juego permanecerá en silencio musical hasta que añadas tus canciones.

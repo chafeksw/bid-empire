@@ -1,0 +1,6 @@
+{
+  "name": "BID EMPIRE: Underage Hustle",
+  "description": "Crónica vectorial estilo Hollow Knight de subastas subterráneas, linterna táctica, Encargos VIP, Reliquias y 10 Capítulos de Historia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

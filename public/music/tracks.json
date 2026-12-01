@@ -1,0 +1,31 @@
+{
+  "maxGain": 0.28,
+  "basePath": "./music/",
+  "phases": {
+    "hq": [
+      "hq_1.mp3",
+      "hq_2.mp3",
+      "hq_3.mp3"
+    ],
+    "shop": [
+      "shop_1.mp3",
+      "shop_2.mp3",
+      "shop_3.mp3"
+    ],
+    "auction_inspect": [
+      "auction_inspect_1.mp3",
+      "auction_inspect_2.mp3",
+      "auction_inspect_3.mp3"
+    ],
+    "auction_bid": [
+      "auction_bid_1.mp3",
+      "auction_bid_2.mp3",
+      "auction_bid_3.mp3"
+    ],
+    "boss_battle": [
+      "boss_battle_1.mp3",
+      "boss_battle_2.mp3",
+      "boss_battle_3.mp3"
+    ]
+  }
+}
